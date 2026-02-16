@@ -1,0 +1,53 @@
+.login-container {
+  max-width: 400px;
+  margin: 50px auto;
+  text-align: center;
+}
+
+h2 {
+  margin-bottom: 30px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #555;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.text-danger {
+  color: #dc3545;
+  font-size: 0.85em;
+  margin-top: 5px;
+}
+
+.alert-danger {
+  padding: 12px;
+  margin-bottom: 20px;
+  background-color: #fee2e2;
+  color: #b91c1c;
+  border-radius: 8px;
+  border: 1px solid #fecaca;
+}
+
+.mt-3 {
+  margin-top: 20px;
+}
+
+.link {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.link:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,46 @@
+<div class="container">
+    <div class="card breed-list-container">
+        <h2>Razas de Gatos</h2>
+
+        <div class="selection-area">
+            <label for="breedSelect">Selecciona una Raza:</label>
+            <select id="breedSelect" [(ngModel)]="selectedBreedId" (change)="onBreedSelect()"
+                class="form-control breed-select">
+                <option value="" disabled>Elige una raza...</option>
+                <option *ngFor="let breed of breeds" [value]="breed.id">
+                    {{ breed.name }}
+                </option>
+            </select>
+        </div>
+
+        <div *ngIf="selectedBreed" class="breed-details">
+            <h3 class="breed-title">{{ selectedBreed.name }}</h3>
+            <div class="breed-info">
+                <p><strong>Origen:</strong> {{ selectedBreed.origin }}</p>
+                <p><strong>Temperamento:</strong> {{ selectedBreed.temperament }}</p>
+                <p><strong>Descripción:</strong> {{ selectedBreed.description }}</p>
+            </div>
+
+            <div *ngIf="breedImages.length > 0; else noImages" class="carousel">
+                <button (click)="prevImage()" class="carousel-btn prev" aria-label="Anterior">
+                    <span class="arrow">&lt;</span>
+                </button>
+                <div class="carousel-image-container">
+                    <img [src]="breedImages[currentImageIndex].url" alt="Imagen del Gato" class="carousel-image">
+                </div>
+                <button (click)="nextImage()" class="carousel-btn next" aria-label="Siguiente">
+                    <span class="arrow">&gt;</span>
+                </button>
+                <div class="carousel-indicators">
+                    <span *ngFor="let img of breedImages; let i = index" [class.active]="i === currentImageIndex"
+                        (click)="currentImageIndex = i"></span>
+                </div>
+            </div>
+            <ng-template #noImages>
+                <div class="no-images">
+                    <p>No hay imágenes disponibles para esta raza.</p>
+                </div>
+            </ng-template>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  angular-host:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "4200:80"
+    volumes:
+      - ./nginx-custom.conf:/etc/nginx/conf.d/default.conf
+    restart: always
+
+  react-micro:
+    build:
+      context: ./react-micro
+      dockerfile: Dockerfile
+    ports:
+      - "3000:80"
+    restart: always

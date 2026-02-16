@@ -1,0 +1,33 @@
+<div class="container">
+    <div class="card breed-table-container">
+        <h2>Tabla de Razas</h2>
+
+        <div class="search-bar">
+            <input type="text" [(ngModel)]="searchQuery" placeholder="Buscar razas..." class="form-control search-input"
+                (keyup.enter)="onSearch()" />
+            <button (click)="onSearch()" class="btn btn-primary search-btn">Buscar</button>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Origen</th>
+                        <th>Descripción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let breed of breeds">
+                        <td class="font-bold">{{ breed.name }}</td>
+                        <td>{{ breed.origin }}</td>
+                        <td class="description-cell">{{ breed.description }}</td>
+                    </tr>
+                    <tr *ngIf="breeds.length === 0">
+                        <td colspan="4" class="text-center no-data">No se encontraron razas.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

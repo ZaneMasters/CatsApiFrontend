@@ -1,27 +1,88 @@
-# CatsFrontend
+# Cats App - Arquitectura Híbrida 🐱
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.2.16.
+Este proyecto implementa una arquitectura de micro-frontends híbrida, utilizando **Angular** como aplicación anfitriona (Host) y **React** como micro-aplicación para vistas específicas, integradas mediante **Iframes** con sincronización de autenticación.
 
-## Development server
+## 🏗️ Arquitectura del Sistema
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+### Host (Angular)
+- **Puerto**: `4200`
+- **Responsabilidad**:
+  - Manejo de la sesión de usuario y autenticación (`AuthService`).
+  - Navegación principal (`Navbar`).
+  - Vistas de Razas (`BreedList`, `BreedTable`).
+  - Wrapper para componentes de React (`ProfileComponent`, `RegisterComponent`).
 
-## Code scaffolding
+### Microfrontend (React)
+- **Puerto**: `3000`
+- **Responsabilidad**:
+  - Vista de Registro de Usuario (`/register`).
+  - Vista de Perfil de Usuario (`/profile`).
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## 🔄 Integración (Iframe + postMessage)
 
-## Build
+Para asegurar que el usuario permanezca dentro del "Shell" de Angular y comparta la sesión, se utiliza la siguiente estrategia:
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+1.  **Host Wrapper**: Angular tiene componentes (`ProfileComponent`, `RegisterComponent`) que renderizan un `<iframe>` apuntando al puerto `3000`.
+2.  **Handshake de Autenticación**:
+    - **Paso 1**: React carga y envía un mensaje `PROFILE_READY` al padre (Angular).
+    - **Paso 2**: Angular escucha el mensaje. Si el usuario está logueado, responde con un mensaje `AUTH_SYNC` que contiene el token/usuario.
+    - **Paso 3**: React recibe el usuario, lo guarda en su estado y renderiza la vista protegida.
 
-## Running unit tests
+Esto evita problemas de Cross-Origin con `localStorage` y "race conditions" durante la carga.
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## 🚀 Cómo Ejecutar
 
-## Running end-to-end tests
+El proyecto puede ejecutarse fácilmente utilizando Docker o de manera local para desarrollo.
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+### 🐳 Opción 1: Docker (Recomendado)
 
-## Further help
+Si tienes Docker instalado, ejecuta todo el ecosistema con un solo comando desde la raíz del proyecto:
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+```bash
+docker-compose up --build
+```
+
+Esto levantará automáticamente:
+- **Host (Angular)**: [http://localhost:4200](http://localhost:4200)
+- **Micro (React)**: [http://localhost:3000](http://localhost:3000)
+
+### 💻 Opción 2: Desarrollo Local
+
+Si prefieres ejecutarlo manualmente, necesitas dos terminales separadas:
+
+#### Terminal 1: Angular (Host)
+```bash
+# Instalar dependencias (si es la primera vez)
+npm install
+
+# Ejecutar
+ng serve
+```
+Acceso: [http://localhost:4200](http://localhost:4200)
+
+#### Terminal 2: React (Microfrontend)
+```bash
+cd react-micro
+
+# Instalar dependencias (si es la primera vez)
+npm install
+
+# Ejecutar
+npm start
+```
+Acceso: [http://localhost:3000](http://localhost:3000) (Normalmente accedido vía Iframe)
+
+## 📂 Funcionalidades
+
+### Vistas Angular
+- **/breeds**: Buscador y visualizador de razas con carrusel.
+- **/breeds-table**: Tabla con filtro de búsqueda.
+- **/login**: Formulario de inicio de sesión.
+- **/register**: Wrapper para el micro-frontend de registro.
+- **/profile**: Wrapper para el micro-frontend de perfil.
+
+### Vistas React
+- **/register**: Formulario de registro. Redirecciona al Login de Angular tras éxito.
+- **/profile**: Vista protegida del usuario actual.
+
+---
